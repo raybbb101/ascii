@@ -60,7 +60,7 @@ blockquote{margin:0;font:500 18px/1.6 "Shippori Mincho",serif}
 </div></div></section>
 
 <section class="band"><div class="wrap">
-<h2>ミニキャラ</h2><p class="lead">Canvaで描いたちびキャラの下絵（待機・歩き4コマ・攻撃）を、1マスずつ色つき文字に変換したスプライトです。通常攻撃に加えて、横なぎ・斬り上げ・縦斬り・突きの4連続攻撃もあります。</p>
+<h2>ミニキャラ</h2><p class="lead">Canvaで描いたちびキャラの下絵（待機・歩き4コマ・攻撃）を、1マスずつ色つき文字に変換したスプライトです。通常攻撃に加えて、横なぎ・斬り上げ・振り下ろし・突きの4連続攻撃もあります。</p>
 <div class="stage">
 <div><div class="solo"><canvas id="big" aria-label="ミニキャラのアニメーション"></canvas></div>
 <div class="btns" role="group" aria-label="モーション"><button data-m="idle" aria-pressed="true">待機</button><button data-m="walk" aria-pressed="false">歩く</button><button data-m="atk" aria-pressed="false">通常攻撃</button><button data-m="combo" aria-pressed="false">連続攻撃</button></div></div>
@@ -133,7 +133,7 @@ Fx.prototype.draw=function(g){g.save();g.textAlign='center';g.textBaseline='midd
     for(let a=a0;sg>0?a<a1:a>a1;a+=sg*0.035){const u=Math.abs(a-a0)/span,w=Math.sin(Math.PI*u),n=Math.round(1+7*w),tail=Math.abs(a1-a)/span;
       for(let j=0;j<n;j++){const [X,Y]=pt(a,R*(1-j*0.04));g.globalAlpha=Math.max(0,(1-k*k)*(1-tail*0.8)*(1-j/(n+2)));g.fillStyle=SCOL[j];g.fillText(SCH[j],X,Y);}}}
   for(const q of this.p){if(q.star){const k=q.t/q.life,s=q.s;g.globalAlpha=1-k;g.fillStyle='#ffffff';g.font=MONO(110*s*(1+k));g.fillText('*',q.x,q.y);
-      g.globalAlpha*=0.5;g.fillStyle='#ffe9a0';g.font=MONO(200*s*(1+k));g.fillText('+',q.x,q.y);
+      
       g.strokeStyle='#fff3c0';g.lineWidth=4*s;g.globalAlpha=1-k;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4+0.3,r1=18*s,r2=(60+200*k)*s;g.moveTo(q.x+Math.cos(a)*r1,q.y+Math.sin(a)*r1);g.lineTo(q.x+Math.cos(a)*r2,q.y+Math.sin(a)*r2);}g.stroke();continue;}
     g.globalAlpha=Math.max(0,1-q.t/q.life);g.fillStyle=q.c;g.font=MONO(q.sz);g.fillText(q.ch,q.x,q.y);}
   g.restore();};
@@ -141,7 +141,7 @@ Fx.prototype.draw=function(g){g.save();g.textAlign='center';g.textBaseline='midd
 const WALK=['walkA','walkB','walkC','walkD'];
 // attack scripts: [frame, duration, slash type or null, hit power]
 const MOVES={atk:[['idle',0.14,null],['atk',0.5,'down',1],['idle',0.25,null]],
-  combo:[['idle',0.1,null],['c1',0.26,'h',0.8],['c2',0.26,'up',0.8],['c3',0.3,'v',1],['c4',0.46,'thrust',1.6],['idle',0.28,null]]};
+  combo:[['idle',0.1,null],['c1',0.26,'h',0.8],['c2',0.26,'up',0.8],['atk',0.3,'down',1],['c4',0.46,'thrust',1.6],['idle',0.28,null]]};
 function Knight(st){this.stride=st||1;this.state='idle';this.t=0;this.dist=0;this.atkT=0;this.step=-1;}
 Knight.prototype.cur=function(){const m=MOVES[this.state];let t=this.atkT;for(let i=0;i<m.length;i++){if(t<m[i][1])return [i,t,m[i]];t-=m[i][1];}return null;};
 Knight.prototype.pose=function(){ // returns [frame, bob(0..1), squash, flash, lean]
@@ -160,7 +160,7 @@ function drawKnight(g,kn,x,yFeet,s,flip,refl){const [f,bob,sq,flash,lean]=kn.pos
   const dx=lean*14*s*(flip?-1:1);
   g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.ellipse(x+dx+w/2,yFeet-2*s,w*0.17*(1-bob*0.08),7*s,0,0,7);g.fill();
   if(refl){g.save();g.globalAlpha=0.22;g.translate(0,yFeet*2);g.scale(1,-1);g.drawImage(sprite(f,flip),x+dx,y,w,h);g.restore();}
-  g.drawImage(sprite(f,flip),x+dx,y,w,h);if(flash){g.globalAlpha=0.35;g.drawImage(sprite(f,flip,true),x+dx,y,w,h);g.globalAlpha=1;}return {x,y,w,h};}
+  g.drawImage(sprite(f,flip),x+dx,y,w,h);if(flash){g.globalAlpha=0.2;g.drawImage(sprite(f,flip,true),x+dx,y,w,h);g.globalAlpha=1;}return {x,y,w,h};}
 // ---- solo showcase
 const big=document.getElementById('big'),bg=big.getContext('2d');big.width=Math.round(SW*CW*0.9);big.height=SH*CHH+40;
 const k1=new Knight(1),fx1=new Fx();let mode='idle';

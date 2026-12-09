@@ -13,7 +13,7 @@ def load(f):
     A=np.where(edge&((mx>0.85)&(sat<0.14)),False,A)
     A=np.asarray(Image.fromarray(A.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3)))>0
     return a,A.astype(float)
-S1=load('sheet.png');S2=load('walk4.png');S3=load('combo.png')
+S1=load('sheet.png');S2=load('walk5.png');S3=load('combo.png')
 def seg(x0,x1,extra=None,minus=None):
     def f(h,w):
         yy,xx=np.mgrid[0:h,0:w];m=(xx>=x0)&(xx<x1)
@@ -24,10 +24,10 @@ def seg(x0,x1,extra=None,minus=None):
 f2x=lambda yy,xx:(xx>=91)&(xx<101)&(yy<40)
 # farleg: which side of the hip to shade as the far leg (-1 back, +1 front, 0 none)
 JOBS=[('idle',S1,seg(1,39),0),('atk',S1,seg(137,199),0),
- ('walkA',S2,seg(0,47),-1),('walkB',S2,seg(47,95),1),('walkC',S2,seg(95,147),1),('walkD',S2,seg(147,199),-1),
- ('c1',S3,seg(2,49),0),('c2',S3,seg(49,91,extra=f2x),0),('c3',S3,seg(91,133,minus=f2x),0),('c4',S3,seg(133,199),0)]
+ ('walkA',S2,seg(0,46),-1),('walkB',S2,seg(46,94),1),('walkC',S2,seg(94,144),1),('walkD',S2,seg(144,199),-1),
+ ('c1',S3,seg(2,49),0),('c2',S3,seg(49,91,extra=f2x),0),('c4',S3,seg(133,199),0)]
 names=[j[0] for j in JOBS]
-y0,y1=0,94;BW=104
+y0,y1=-12,94;BW=104
 dense="tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 out={}
 for n,(a,A),mk,far in JOBS:
