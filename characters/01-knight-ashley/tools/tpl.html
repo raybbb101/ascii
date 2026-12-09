@@ -199,7 +199,7 @@ function loop(now){const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
   for(const [x,y,ch] of hot){wg.globalAlpha=0.35+0.55*fl*(0.6+0.4*Math.sin(x*1.7+now/70));wg.fillStyle='#fff0b0';wg.fillText(ch,x*gc,y*gr);}
   wg.globalAlpha=1;wg.font=MONO(8);
   for(const m of motes){m.y+=m.v*dt*0.4;m.x+=Math.sin(now/1000+m.ph)*0.2;if(m.y>GH*0.72){m.y=0;m.x=Math.random()*GW;}wg.globalAlpha=0.25+0.25*Math.sin(now/400+m.ph);wg.fillStyle='#bcd4ff';wg.fillText('.',m.x,m.y);}
-  wg.globalAlpha=1;drawKnight(wg,k2,px,floorY,SS,dir<0,true);fx2.draw(wg);wg.restore();
+  wg.globalAlpha=1;drawKnight(wg,k2,px,floorY,SS,dir<0,false);fx2.draw(wg);wg.restore();
   if(!RM)requestAnimationFrame(loop);}
 document.fonts&&document.fonts.ready.then(()=>{cache={};drawBg();fit();});
 requestAnimationFrame(loop);
