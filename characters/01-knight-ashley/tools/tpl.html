@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>王国騎士アシュレイ</title>
+<meta name="claude:search" content="オリジナルの王国騎士キャラクターの設定ページ。高密度カラーASCIIアートで描いた全身の立ち絵と顔アップ、ゲーム中に動くASCIIミニキャラ（待機・歩き・攻撃）を載せています。夜の王城を思わせる紺と金の画面で、キャラクターシートのように見られます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@700&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 王道ファンタジーのキャラクターシート、誇り高く静か
+   IDEA: 王城の夜に掲げられた騎士団の肖像タペストリー
+   PICTURE: 高密度カラーASCIIの全身立ち絵と顔アップ、動くミニキャラ
+   COLOUR and TYPE: 深い紺の夜、銀の鎧、金の紋章。Cinzel + Shippori Mincho
+   LAYOUT: 名前の帯 → 立ち絵2枚 → ミニキャラ舞台 → プロフィール */
+:root{color-scheme:dark;--bg:#070a14;--bg2:#0c1226;--ink:#e9e4d6;--mute:#9aa3bd;--gold:#e2b552;--blue:#2c4fc0;--line:#24305a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2652 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font:700 clamp(32px,5vw,52px)/1.05 "Shippori Mincho",serif;margin:0;text-wrap:balance}
+.en{font:600 clamp(15px,1.6vw,19px)/1.2 Cinzel,serif;color:var(--gold);letter-spacing:.12em;margin:8px 0 0}
+.role{color:var(--mute);margin:0;max-width:34em}
+h2{font:700 clamp(22px,2.6vw,30px)/1.2 "Shippori Mincho",serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px}
+.art{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:14px;align-items:start}
+.frame{position:relative;background:#05070e;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.frame figcaption{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line);margin-top:auto}
+.ascii{margin:0;font:700 10px/1.1 "JetBrains Mono",ui-monospace,monospace;white-space:pre;letter-spacing:0;transform-origin:0 0}
+.ascii i{font-style:normal}
+.fit{position:relative;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.solo{background:#05070e;border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;place-items:center;min-height:330px}
+.spr{display:grid;font:700 18px/1 "JetBrains Mono",monospace}
+.spr .r{display:flex}.spr b{width:.62em;height:1.1em;display:grid;place-items:center;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:700 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.world{background:#05070e;border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.world .sky,.world .hero{position:absolute;left:0;top:0}
+.world .hero .spr{font-size:9px}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card h3{font:700 17px "Shippori Mincho",serif;margin:0 0 8px;color:var(--gold)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.sw i{width:22px;height:22px;border-radius:4px;border:1px solid #fff2}
+blockquote{margin:0;font:500 18px/1.6 "Shippori Mincho",serif}
+@media(max-width:760px){.art{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.world{display:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<div><h1>アシュレイ・グランフォード</h1><p class="en">Ashley Granford · Knight of the Realm</p></div>
+<p class="role">ルミナス王国騎士団・第一隊長。弱き者の盾であることを誓った、まっすぐで誇り高い大人の騎士。</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>立ち絵</h2><p class="lead">全身と顔アップの2枚。どちらもすべてのマスを文字で埋めた高密度カラーASCIIです。</p>
+<div class="art">
+<figure class="frame" style="margin:0"><div class="fit" data-cols="190"><pre class="ascii">%%FULL%%</pre></div><figcaption>全身立ち絵 · 190×136文字</figcaption></figure>
+<figure class="frame" style="margin:0"><div class="fit" data-cols="220"><pre class="ascii">%%FACE%%</pre></div><figcaption>顔アップ · 220×158文字</figcaption></figure>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>ミニキャラ</h2><p class="lead">プレイ中に動く小さなアシュレイ。色つきの文字マスで組んだスプライトです。</p>
+<div class="stage">
+<div><div class="solo"><div id="big" class="spr" aria-label="ミニキャラのアニメーション"></div></div>
+<div class="btns" role="group" aria-label="モーション"><button data-m="idle" aria-pressed="true">待機</button><button data-m="walk" aria-pressed="false">歩く</button><button data-m="atk" aria-pressed="false">攻撃</button></div></div>
+<div><div class="world" id="world"><pre class="ascii sky" id="sky"></pre><div class="hero" id="hero"><div class="spr" id="small"></div></div></div>
+<p class="note">ゲーム画面サイズでのイメージ。城の回廊を巡回して、ときどき剣を振ります。</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>キャラクター設定</h2><p class="lead">王道の正義の騎士として、ゲームの最初の主人公候補にしています。</p>
+<div class="prof">
+<div class="card"><h3>基本</h3><dl><dt>年齢</dt><dd>28歳</dd><dt>身長</dt><dd>183cm</dd><dt>所属</dt><dd>ルミナス王国騎士団 第一隊</dd><dt>武器</dt><dd>長剣「ソルヴェール」</dd><dt>紋章</dt><dd>金の太陽と獅子</dd></dl></div>
+<div class="card"><h3>性格</h3><p style="margin:0">正義感が強く、約束は必ず守る。部下や民には穏やかで面倒見がいいが、弱い者をいじめる相手には一歩も引かない。少し不器用で、褒められると照れて目をそらす。</p></div>
+<div class="card"><h3>口ぐせ</h3><blockquote>「剣は奪うためではなく、守るために抜くものだ」</blockquote></div>
+<div class="card"><h3>カラー</h3><div class="sw"><span><i style="background:#e8c46a"></i>金髪</span><span><i style="background:#c9d2e0"></i>銀の鎧</span><span><i style="background:#1e3a9a"></i>王国の青</span><span><i style="background:#d4a020"></i>紋章の金</span><span><i style="background:#f1ede2"></i>白の陣羽織</span></div></div>
+</div></div></section>
+
+<script>
+{
+const S=%%SPRITE%%;
+const P=S.palette,FR=S.frames;
+const M={idle:['idle1','idle1','idle2','idle2'],walk:['walk1','idle1','walk2','idle1'],atk:['idle1','atk1','atk1','atk2','atk2','idle1']};
+function frameHTML(k,flip){
+  return FR[k].map(([c,m])=>{
+    let a=[...c].map((ch,i)=>[ch,m[i]]); if(flip)a.reverse();
+    return '<div class="r">'+a.map(([ch,mk])=>{
+      const p=(mk&&mk!==' '&&P[mk])||[null,null];
+      if(flip)ch=({'/':'\\','\\':'/','(':')',')':'(','[':']',']':'[','<':'>','>':'<','`':"'","'":'`'})[ch]||ch;
+      const st=(p[0]?'color:'+p[0]+';':'')+(p[1]?'background:'+p[1]+';':'');
+      const t=ch===' '?'&nbsp;':ch.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;');
+      return '<b style="'+st+'">'+(p[0]||p[1]?t:'&nbsp;')+'</b>';}).join('')+'</div>';
+  }).join('');
+}
+const cache={};const fh=(k,f)=>cache[k+f]||(cache[k+f]=frameHTML(k,f));
+// fit big ASCII art to its frame
+const fits=[...document.querySelectorAll('.fit')];
+function fit(){for(const f of fits){const pre=f.firstElementChild;pre.style.transform='none';const w=pre.scrollWidth,h=pre.scrollHeight;const s=f.clientWidth/w;pre.style.transform='scale('+s+')';f.style.height=(h*s)+'px';}}
+const ro=new ResizeObserver(fit);fits.forEach(f=>ro.observe(f));document.fonts&&document.fonts.ready.then(fit);
+// solo sprite
+const big=document.getElementById('big');let mode='idle',fi=0;
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;fi=0;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+setInterval(()=>{const seq=M[mode];big.innerHTML=fh(seq[fi%seq.length],false);fi++;},mode==='atk'?160:220);
+big.innerHTML=fh('idle1',false);
+// world strip
+const sky=document.getElementById('sky'),hero=document.getElementById('hero'),small=document.getElementById('small'),world=document.getElementById('world');
+const COLS=150,ROWS=22;let rnd=7;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+let g='';const ramp=" .:-=+*#";
+for(let y=0;y<ROWS;y++){let row='';for(let x=0;x<COLS;x++){let ch,c;
+  if(y<15){const pillar=(x%24)<3;const win=!pillar&&(x%24)>8&&(x%24)<15&&y>2&&y<11;
+    if(pillar){ch='#|]['[ (x+y)%4];c='#3a4466';}
+    else if(win){ch=R()<.5?'+':'*';c=y<5?'#5a74c8':'#3d58b0';}
+    else{ch=ramp[1+Math.floor(R()*3)];c='#1c2440';}
+    if(y===1||y===14){ch='=';c='#8a6a2a';}}
+  else{const t=(x+(y%2)*3)%6;ch=t===0?'|':(y%2?'_':'.');c=y===15?'#c9a24a':'#4a4a5e';if(t!==0&&R()<.15){ch=',';c='#5a5a70';}}
+  row+='<i style="color:'+c+'">'+ch+'</i>';}g+=row+'\n';}
+sky.innerHTML=g;sky.style.fontSize='12px';sky.style.lineHeight='1.1';
+let x=10,dir=1,state='walk',t=0,af=0;
+function wsize(){world.style.height=sky.scrollHeight+'px';}
+wsize();new ResizeObserver(wsize).observe(world);
+function step(){const W=world.clientWidth,hw=small.offsetWidth;const cw=sky.scrollWidth/COLS;
+  if(state==='walk'){x+=dir*cw*0.5;t++;small.innerHTML=fh(['walk1','idle1','walk2','idle1'][t%4],dir<0);
+    if(x>W-hw-10||x<10||(t%40===0)){state='atk';af=0;if(x>W-hw-10)x=W-hw-10;if(x<10)x=10;}}
+  else{const seq=['idle1','atk1','atk1','atk2','atk2','atk2','idle1','idle1'];small.innerHTML=fh(seq[af],dir<0);af++;
+    if(af>=seq.length){state='walk';if(x>=W-hw-11||x<=11)dir=-dir;else if(R()<.4)dir=-dir;}}
+  hero.style.transform='translate('+x+'px,'+(sky.scrollHeight-small.offsetHeight-12)+'px)';}
+setInterval(step,170);step();
+}
+</script>
+</body></html>
