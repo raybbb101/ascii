@@ -1,17 +1,18 @@
 import numpy as np, json, colorsys, sys
 from PIL import Image, ImageFilter, ImageDraw, ImageFont
 SX=float(sys.argv[1]) if len(sys.argv)>1 else 1.6
-im=Image.open('sheet.png').convert('RGBA')
-a=np.asarray(im).astype(float)
-A=(a[...,3]>140).astype(np.uint8)*255
-A=np.asarray(Image.fromarray(A).filter(ImageFilter.MinFilter(3))).astype(float)/255
-segs=[(1,39),(39,87),(87,137),(137,199)]
-names=['idle','walk1','walk2','atk']
+def load(f):
+    im=Image.open(f).convert('RGBA');a=np.asarray(im).astype(float)
+    A=(a[...,3]>140).astype(np.uint8)*255
+    return a,np.asarray(Image.fromarray(A).filter(ImageFilter.MinFilter(3))).astype(float)/255
+S1=load('sheet.png');S2=load('walk.png')
+JOBS=[('idle',S1,(1,39)),('atk',S1,(137,199)),('walkA',S2,(0,42)),('walkB',S2,(42,90)),('walkC',S2,(90,141)),('walkD',S2,(141,199))]
+names=[j[0] for j in JOBS]
 y0,y1=16,94;BW=66
 dense="tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 out={}
-for n,(s,e) in zip(names,segs):
-    m=A[y0+5:y0+38,s:e]; cx=s+(m.sum(0)*np.arange(e-s)).sum()/max(m.sum(),1)
+for n,(a,A),(s,e) in JOBS:
+    m=A[y0+4:y0+30,s:e]; cx=s+(m.sum(0)*np.arange(e-s)).sum()/max(m.sum(),1)
     x0=int(round(cx-BW/2))
     rgba=np.zeros((y1-y0,BW,4))
     for c in range(BW):
@@ -46,7 +47,7 @@ W=c1-c0;H=r1-r0;print(W,H)
 json.dump({'w':W,'h':H,'frames':out},open('mini.json','w'),separators=(',',':'))
 f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf',11)
 cw,chh=7,13
-img=Image.new('RGB',((W*cw+20)*4,H*chh),(8,10,20));d=ImageDraw.Draw(img)
+img=Image.new('RGB',((W*cw+20)*len(names),H*chh),(8,10,20));d=ImageDraw.Draw(img)
 for k,n in enumerate(names):
     for y,row in enumerate(out[n]):
         for x,cell in enumerate(row):
