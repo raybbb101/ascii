@@ -3,19 +3,41 @@ from PIL import Image, ImageFilter, ImageDraw, ImageFont
 SX=float(sys.argv[1]) if len(sys.argv)>1 else 1.6
 def load(f):
     im=Image.open(f).convert('RGBA');a=np.asarray(im).astype(float)
-    A=(a[...,3]>140).astype(np.uint8)*255
-    return a,np.asarray(Image.fromarray(A).filter(ImageFilter.MinFilter(3))).astype(float)/255
-S1=load('sheet.png');S2=load('walk2.png')
+    al=a[...,3]; rgb=a[...,:3]/255
+    mx=rgb.max(-1); mn=rgb.min(-1); sat=(mx-mn)/np.maximum(mx,1e-3)
+    halo=(mx>0.88)&(sat<0.10)            # white fringe left by background removal
+    A=(al>110)&~(halo&(al<250))
+    # only erode where the edge is halo-ish; keep skin/hair edges intact
+    er=np.asarray(Image.fromarray(A.astype(np.uint8)*255).filter(ImageFilter.MinFilter(3)))>0
+    edge=A&~er
+    A=np.where(edge&((mx>0.85)&(sat<0.14)),False,A)
+    A=np.asarray(Image.fromarray(A.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3)))>0
+    return a,A.astype(float)
+S1=load('sheet.png');S2=load('walk3.png');S3=load('combo.png')
+def seg(x0,x1,extra=None,minus=None):
+    def f(h,w):
+        yy,xx=np.mgrid[0:h,0:w];m=(xx>=x0)&(xx<x1)
+        if extra: m|=extra(yy,xx)
+        if minus: m&=~minus(yy,xx)
+        return m
+    return f
+f2x=lambda yy,xx:(xx>=91)&(xx<101)&(yy<40)
 # farleg: which side of the hip to shade as the far leg (-1 back, +1 front, 0 none)
-JOBS=[('idle',S1,(1,39),0),('atk',S1,(137,199),0),('walkA',S2,(0,43),-1),('walkB',S2,(43,91),1),('walkC',S2,(91,143),1),('walkD',S2,(143,199),-1)]
+JOBS=[('idle',S1,seg(1,39),0),('atk',S1,seg(137,199),0),
+ ('walkA',S2,seg(0,49),-1),('walkB',S2,seg(49,92),1),('walkC',S2,seg(92,147),1),('walkD',S2,seg(147,199),-1),
+ ('c1',S3,seg(2,49),0),('c2',S3,seg(49,91,extra=f2x),0),('c3',S3,seg(91,133,minus=f2x),0),('c4',S3,seg(133,199),0)]
 names=[j[0] for j in JOBS]
-y0,y1=16,94;BW=66
+y0,y1=0,94;BW=104
 dense="tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 out={}
-for n,(a,A),(s,e),far in JOBS:
-    a=a.copy()
-    m=A[y0+4:y0+30,s:e]; cx=s+(m.sum(0)*np.arange(e-s)).sum()/max(m.sum(),1)
-    rows_=np.where(A[:,s:e].any(1))[0]; tj,bj=rows_[0],rows_[-1]
+for n,(a,A),mk,far in JOBS:
+    a=a.copy(); M=mk(*A.shape); A=A*M
+    xs=np.where(M.any(0))[0]; s,e=xs[0],xs[-1]+1
+    rows_=np.where(A[:,s:e].any(1))[0]; bj=rows_[-1]
+    rr,gg,bb=a[...,0]/255,a[...,1]/255,a[...,2]/255
+    hair=(A>0)&(rr>0.72)&(gg>0.62)&(bb<0.75)&(rr-bb>0.12)
+    hr=np.where(hair.sum(1)>=3)[0]; tj=hr[0]
+    hm=hair[tj:tj+18,s:e]; cx=s+(hm.sum(0)*np.arange(e-s)).sum()/max(hm.sum(),1)
     if n=='idle': REF=(tj,bj)
     k=(REF[1]-REF[0])/(bj-tj)
     win_h=(y1-y0)/k; wy1=bj+(y1-REF[1])/k; wy0=wy1-win_h; win_w=BW/k
@@ -42,6 +64,17 @@ for n,(a,A),(s,e),far in JOBS:
     P=np.stack([rs(full[...,i]) for i in range(4)],-1)
     al=P[...,3]/255; col=P[...,:3]/np.maximum(P[...,3:],1)
     col=np.clip(col,0,1)
+    # smooth skin in the head area so the chin/jaw has no dark specks
+    med=np.asarray(Image.fromarray((col*255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3))).astype(float)/255
+    r_,g_,b_=col[...,0],col[...,1],col[...,2]
+    sk=(r_>0.55)&(r_>g_)&(g_>b_)&((r_-b_)>0.1)
+    skm=np.asarray(Image.fromarray(sk.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(3)))>0
+    head=np.zeros_like(sk); head[:int(H*0.6)]=True
+    use=skm&head&(med.sum(-1)>col.sum(-1))
+    col=np.where(use[...,None],med,col)
+    # fill pin-holes in the head silhouette
+    alc=np.asarray(Image.fromarray((al>0.5).astype(np.uint8)*255).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3)))>0
+    al=np.where(head&alc,1.0,al)
     rows=[]
     for y in range(H):
         row=[]
