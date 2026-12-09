@@ -5,24 +5,41 @@ def load(f):
     im=Image.open(f).convert('RGBA');a=np.asarray(im).astype(float)
     A=(a[...,3]>140).astype(np.uint8)*255
     return a,np.asarray(Image.fromarray(A).filter(ImageFilter.MinFilter(3))).astype(float)/255
-S1=load('sheet.png');S2=load('walk.png')
-JOBS=[('idle',S1,(1,39)),('atk',S1,(137,199)),('walkA',S2,(0,42)),('walkB',S2,(42,90)),('walkC',S2,(90,141)),('walkD',S2,(141,199))]
+S1=load('sheet.png');S2=load('walk2.png')
+# farleg: which side of the hip to shade as the far leg (-1 back, +1 front, 0 none)
+JOBS=[('idle',S1,(1,39),0),('atk',S1,(137,199),0),('walkA',S2,(0,43),-1),('walkB',S2,(43,91),1),('walkC',S2,(91,143),1),('walkD',S2,(143,199),-1)]
 names=[j[0] for j in JOBS]
 y0,y1=16,94;BW=66
 dense="tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 out={}
-for n,(a,A),(s,e) in JOBS:
+for n,(a,A),(s,e),far in JOBS:
+    a=a.copy()
     m=A[y0+4:y0+30,s:e]; cx=s+(m.sum(0)*np.arange(e-s)).sum()/max(m.sum(),1)
+    rows_=np.where(A[:,s:e].any(1))[0]; tj,bj=rows_[0],rows_[-1]
+    if n=='idle': REF=(tj,bj)
+    k=(REF[1]-REF[0])/(bj-tj)
+    win_h=(y1-y0)/k; wy1=bj+(y1-REF[1])/k; wy0=wy1-win_h; win_w=BW/k
     x0=int(round(cx-BW/2))
-    rgba=np.zeros((y1-y0,BW,4))
-    for c in range(BW):
-        px=x0+c
-        if s<=px<e: rgba[:,c,:3]=a[y0:y1,px,:3]; rgba[:,c,3]=A[y0:y1,px]*255
-    # premultiplied resize
-    pm=rgba.copy(); pm[...,:3]*=pm[...,3:]/255
+    if far:
+        LY=73
+        th=A[LY:LY+4,s:e]; hip=s+(th.sum(0)*np.arange(e-s)).sum()/max(th.sum(),1)
+        for yy in range(LY,y1):
+            for xx in range(s,e):
+                r,g,b=a[yy,xx,:3]/255
+                if b>r*1.25: continue   # cape
+                side=1 if xx>hip else -1
+                ramp=min(1,(yy-LY)/4)
+                if side==far: a[yy,xx,:3]=a[yy,xx,:3]*(1-0.5*ramp)*np.array([0.9,0.95,1.1])
+                else: a[yy,xx,:3]=np.minimum(255,a[yy,xx,:3]*(1+0.12*ramp))
+    sh=np.asarray(Image.fromarray(a[...,:3].astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=1,percent=90,threshold=1))).astype(float)
+    full=np.zeros_like(a); 
+    full[:,s:e,:3]=sh[:,s:e]; full[:,s:e,3]=A[:,s:e]*255
+    full[...,:3]*=full[...,3:]/255
     W=int(BW*SX); H=int((y1-y0)*SX*0.55)
-    def rs(arr): return np.asarray(Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).resize((W,H),Image.LANCZOS)).astype(float)
-    P=np.stack([rs(pm[...,i]) for i in range(4)],-1)
+    PADN=60; full=np.pad(full,((PADN,PADN),(PADN,PADN),(0,0)))
+    box=(cx-win_w/2+PADN,wy0+PADN,cx+win_w/2+PADN,wy1+PADN)
+    def rs(arr): return np.asarray(Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).resize((W,H),Image.LANCZOS,box=box)).astype(float)
+    P=np.stack([rs(full[...,i]) for i in range(4)],-1)
     al=P[...,3]/255; col=P[...,:3]/np.maximum(P[...,3:],1)
     col=np.clip(col,0,1)
     rows=[]
@@ -32,11 +49,19 @@ for n,(a,A),(s,e) in JOBS:
             if al[y,x]<0.5: row.append(None);continue
             c0=col[y,x]; l=0.2126*c0[0]+0.7152*c0[1]+0.0722*c0[2]
             g=c0.mean(); c1=g+(c0-g)*0.95
-            fg=np.clip(c1*1.18+0.06,0,1); bg=np.clip(c1*0.62,0,1)
+            skin=(c0[0]>0.62 and c0[0]>c0[1]>c0[2] and c0[0]-c0[2]>0.12 and c0[0]-c0[2]<0.42)
+            if skin: fg=np.clip(c1*1.06+0.03,0,1); bg=np.clip(c1*0.9,0,1)
+            else: fg=np.clip(c1*1.12+0.05,0,1); bg=np.clip(c1*0.74,0,1)
             ch=dense[min(len(dense)-1,int(np.clip((l-0.05)/0.85,0,1)*(len(dense)-1)))]
             hx=lambda c:'#%02x%02x%02x'%tuple(int(min(255,max(0,v*255)))//4*4 for v in c)
             row.append([ch,hx(fg),hx(bg)])
         rows.append(row)
+    for _ in range(2):
+        for y in range(H):
+            for x in range(W):
+                if rows[y][x] is None: continue
+                nb=sum(1 for dy in (-1,0,1) for dx in (-1,0,1) if (dy or dx) and 0<=y+dy<H and 0<=x+dx<W and rows[y+dy][x+dx] is not None)
+                if nb<=2: rows[y][x]=None
     out[n]=rows
 W=len(out['idle'][0]);H=len(out['idle'])
 allc=[i for i in range(W) if any(out[n][r][i] for n in out for r in range(H))]

@@ -124,9 +124,9 @@ Fx.prototype.draw=function(g){g.save();g.textAlign='center';g.textBaseline='midd
   g.restore();};
 // ---- character controller shared by both views
 const WALK=['walkA','walkB','walkC','walkD'];
-function Knight(){this.state='idle';this.t=0;this.dist=0;this.atkT=0;this.hitDone=false;}
+function Knight(st){this.stride=st||1;this.state='idle';this.t=0;this.dist=0;this.atkT=0;this.hitDone=false;}
 Knight.prototype.pose=function(){ // returns [frame, bob(0..1), squash, flash, lean]
-  if(this.state==='walk'){const ph=this.dist/22;const i=((Math.floor(ph)%4)+4)%4;return [WALK[i],Math.abs(Math.sin(ph*Math.PI/2+Math.PI/4)),1,false,0];}
+  if(this.state==='walk'){const ph=this.dist/this.stride;const i=((Math.floor(ph)%4)+4)%4;return [WALK[i],0.5-0.5*Math.cos((ph-0.5)*Math.PI),1,false,0];}
   if(this.state==='atk'){const t=this.atkT;if(t<0.16)return ['idle',0,1,false,-t/0.16];if(t<0.62)return ['atk',0,1,t<0.24,0];return ['idle',0,1,false,0];}
   return ['idle',0,1-0.012*(1+Math.sin(this.t*2.6)),false,0];};
 function drawKnight(g,kn,x,yFeet,s,flip,refl){const [f,bob,sq,flash,lean]=kn.pose();const w=SW*CW*s,h=SH*CHH*s*sq;const y=yFeet-h-bob*4*s;
@@ -136,7 +136,7 @@ function drawKnight(g,kn,x,yFeet,s,flip,refl){const [f,bob,sq,flash,lean]=kn.pos
   g.drawImage(sprite(f,flip),x+dx,y,w,h);if(flash){g.globalAlpha=0.55;g.drawImage(sprite(f,flip,true),x+dx,y,w,h);g.globalAlpha=1;}return {x,y,w,h};}
 // ---- solo showcase
 const big=document.getElementById('big'),bg=big.getContext('2d');big.width=SW*CW+240;big.height=SH*CHH+200;
-const k1=new Knight(),fx1=new Fx();let mode='idle';
+const k1=new Knight(1),fx1=new Fx();let mode='idle';
 document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;k1.atkT=0;k1.hitDone=false;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
 // ---- world (background converted from a painted corridor)
 const wc=document.getElementById('world'),wg=wc.getContext('2d');
@@ -147,24 +147,24 @@ function drawBg(){bx.fillStyle='#04060c';bx.fillRect(0,0,GW,GH);bx.font=MONO(7);
   for(let y=0;y<BG.rows;y++)for(let x=0;x<BG.cols;x++){const i=y*BG.cols+x;const c=BG.pal[BG.idx.charCodeAt(i)-48];
     if(BG.hot[i]==='1')hot.push([x,y,BG.chars[i],c]);bx.fillStyle=c;bx.fillText(BG.chars[i],x*gc,y*gr);}}
 drawBg();
-const k2=new Knight(),fx2=new Fx();k2.state='walk';let px=60,dir=1,walkLeft=180+Math.random()*200;
-const SS=0.4,floorY=GH*0.885;
+const k2=new Knight(15),fx2=new Fx();k2.state='walk';let px=60,dir=1,walkLeft=300+Math.random()*300;
+const SS=0.32,floorY=GH*0.885;
 // motes of moonlight
 const motes=Array.from({length:40},()=>({x:Math.random()*GW,y:Math.random()*GH*0.7,v:4+Math.random()*8,ph:Math.random()*6}));
 function update(kn,fx,dt,onHit){kn.t+=dt;if(kn.state==='atk'){kn.atkT+=dt;if(!kn.hitDone&&kn.atkT>=0.16){kn.hitDone=true;onHit();}if(kn.atkT>0.85){kn.atkT=0;kn.hitDone=false;return true;}}fx.step(dt);return false;}
 let last=performance.now();
 function loop(now){const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
   // solo
-  k1.state=mode;if(mode==='walk')k1.dist+=dt*70;
+  k1.state=mode;if(mode==='walk')k1.dist+=dt*7.5;
   const sx=60,sy=big.height-40;
   if(update(k1,fx1,dt,()=>fx1.hit(sx+SW*CW*0.98,sy-SH*CHH*0.4,1,1))&&mode==='atk'){} 
   bg.clearRect(0,0,big.width,big.height);bg.save();if(fx1.shake>0.3)bg.translate((Math.random()-.5)*fx1.shake,(Math.random()-.5)*fx1.shake);
   drawKnight(bg,k1,sx,sy,1,false,false);fx1.draw(bg);bg.restore();
   // world
-  if(k2.state==='walk'){const v=62;px+=dir*v*dt;k2.dist+=v*dt;walkLeft-=v*dt;const w=SW*CW*SS;
+  if(k2.state==='walk'){const v=118;px+=dir*v*dt;k2.dist+=v*dt;walkLeft-=v*dt;const w=SW*CW*SS;
     if(px>GW-w-30){px=GW-w-30;k2.state='atk';}else if(px<30){px=30;k2.state='atk';}else if(walkLeft<0)k2.state='atk';}
   const w2=SW*CW*SS,h2=SH*CHH*SS;
-  if(update(k2,fx2,dt,()=>fx2.hit(dir>0?px+w2*0.98:px+w2*0.02,floorY-h2*0.42,SS,dir))){k2.state='walk';walkLeft=150+Math.random()*260;const w=SW*CW*SS;if(px>=GW-w-31||px<=31||Math.random()<.4)dir=-dir;}
+  if(update(k2,fx2,dt,()=>fx2.hit(dir>0?px+w2*0.98:px+w2*0.02,floorY-h2*0.42,SS,dir))){k2.state='walk';walkLeft=260+Math.random()*400;const w=SW*CW*SS;if(px>=GW-w-31||px<=31||Math.random()<.4)dir=-dir;}
   wg.save();if(fx2.shake>0.3)wg.translate((Math.random()-.5)*fx2.shake,(Math.random()-.5)*fx2.shake);
   wg.drawImage(bgc,0,0);
   // torch flicker and moon motes
