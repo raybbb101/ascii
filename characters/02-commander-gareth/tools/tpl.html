@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>騎士団長ガレス</title>
+<meta name="claude:search" content="オリジナルの騎士団長キャラクターの設定ページ。大剣を使う年上の騎士。高密度カラーASCIIアートで描いた全身の立ち絵と顔アップ、ゲーム中に動くASCIIミニキャラ（待機・歩き・攻撃）を載せています。夜の王城を思わせる紺と金の画面で、キャラクターシートのように見られます。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@700&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 王道ファンタジーのキャラクターシート、誇り高く静か
+   IDEA: 王城の夜に掲げられた騎士団の肖像タペストリー
+   PICTURE: 高密度カラーASCIIの全身立ち絵と顔アップ、動くミニキャラ
+   COLOUR and TYPE: 深い紺の夜、銀の鎧、金の紋章。Cinzel + Shippori Mincho
+   LAYOUT: 名前の帯 → 立ち絵2枚 → ミニキャラ舞台 → プロフィール */
+:root{color-scheme:dark;--bg:#070a14;--bg2:#0c1226;--ink:#e9e4d6;--mute:#9aa3bd;--gold:#e2b552;--blue:#2c4fc0;--line:#24305a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a2652 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font:700 clamp(32px,5vw,52px)/1.05 "Shippori Mincho",serif;margin:0;text-wrap:balance}
+.en{font:600 clamp(15px,1.6vw,19px)/1.2 Cinzel,serif;color:var(--gold);letter-spacing:.12em;margin:8px 0 0}
+.role{color:var(--mute);margin:0;max-width:34em}
+h2{font:700 clamp(22px,2.6vw,30px)/1.2 "Shippori Mincho",serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 20px}
+.art{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:14px;align-items:start}
+.frame{position:relative;background:#05070e;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.frame figcaption{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line);margin-top:auto}
+.ascii{margin:0;font:700 10px/1.1 "JetBrains Mono",ui-monospace,monospace;white-space:pre;letter-spacing:0;transform-origin:0 0}
+.ascii i{font-style:normal}
+.fit{position:relative;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start}
+.solo{background:radial-gradient(circle at 50% 45%,#16214a,#05070e 70%);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;place-items:center}.solo canvas{width:100%;max-width:none;height:auto;display:block}
+.spr{display:grid;font:700 18px/1 "JetBrains Mono",monospace}
+.spr .r{display:flex}.spr b{width:.62em;height:1.1em;display:grid;place-items:center;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:700 15px "Zen Kaku Gothic New",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.world{background:#05070e;border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.world canvas{display:block;width:100%;height:auto}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card h3{font:700 17px "Shippori Mincho",serif;margin:0 0 8px;color:var(--gold)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.sw i{width:22px;height:22px;border-radius:4px;border:1px solid #fff2}
+blockquote{margin:0;font:500 18px/1.6 "Shippori Mincho",serif}
+@media(max-width:760px){.art{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
+
+</style></head><body>
+<header class="band"><div class="wrap">
+<div><h1>ガレス・グランフォード</h1><p class="en">Gareth Granford · Lord Commander</p></div>
+<p class="role">ルミナス王国騎士団・団長。アシュレイの父。大剣ひとつで幾多の戦場を越えてきた、寡黙で威厳ある歴戦の騎士。</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap">
+<h2>立ち絵</h2><p class="lead">全身と顔アップの2枚。どちらもすべてのマスを文字で埋めた高密度カラーASCIIです。</p>
+<div class="art">
+<figure class="frame" style="margin:0"><div class="fit" data-cols="190"><pre class="ascii">%%FULL%%</pre></div><figcaption>全身立ち絵 · 190×136文字</figcaption></figure>
+<figure class="frame" style="margin:0"><div class="fit" data-cols="220"><pre class="ascii">%%FACE%%</pre></div><figcaption>顔アップ · 220×158文字</figcaption></figure>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>ミニキャラ</h2><p class="lead">Canvaで描いたちびキャラの下絵（待機・歩き4コマ・攻撃）を、1マスずつ色つき文字に変換したスプライトです。大剣は重いので、通常攻撃は大きく振りかぶる一撃。連続攻撃は斬り上げ・叩きつけ・突きの3連撃です。</p>
+<div class="stage">
+<div><div class="solo"><canvas id="big" aria-label="ミニキャラのアニメーション"></canvas></div>
+<div class="btns" role="group" aria-label="モーション"><button data-m="idle" aria-pressed="true">待機</button><button data-m="walk" aria-pressed="false">歩く</button><button data-m="atk" aria-pressed="false">通常攻撃</button><button data-m="combo" aria-pressed="false">連続攻撃</button></div></div>
+<div><div class="world"><canvas id="world"></canvas></div>
+<p class="note">ゲーム画面サイズでのイメージ。月明かりの回廊（背景もCanvaの絵を細かいASCIIに変換）を巡回して、ときどき大剣の通常攻撃と連続攻撃を出します。</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>キャラクター設定</h2><p class="lead">アシュレイの父で、騎士団をまとめる団長。息子の細身の長剣に対して、身の丈ほどの大剣を使います。</p>
+<div class="prof">
+<div class="card"><h3>基本</h3><dl><dt>年齢</dt><dd>54歳</dd><dt>身長</dt><dd>190cm</dd><dt>所属</dt><dd>ルミナス王国騎士団 団長</dd><dt>武器</dt><dd>大剣「グランヴェイル」</dd><dt>家族</dt><dd>息子アシュレイ（第一隊長）</dd></dl></div>
+<div class="card"><h3>性格</h3><p style="margin:0">豪胆で寡黙。多くを語らず背中で示すタイプで、部下からの信頼はとても厚い。息子のアシュレイには厳しく見えるが、本当は誰よりも誇りに思っていて、褒め方がわからず不器用な一言になる。</p></div>
+<div class="card"><h3>口ぐせ</h3><blockquote>「迷ったときは、守るべき者の顔を思い出せ」</blockquote></div>
+<div class="card"><h3>カラー</h3><div class="sw"><span><i style="background:#cfc2a0"></i>白髪まじりの金髪</span><span><i style="background:#c9d2e0"></i>銀の重鎧</span><span><i style="background:#16295e"></i>濃紺のマント</span><span><i style="background:#d4a020"></i>金の装飾</span><span><i style="background:#f2f0ea"></i>白い毛皮</span></div></div>
+</div></div></section>
+
+<script>
+{
+const S=%%SPRITE%%;
+const BG=%%BG%%;
+const SW=S.w,SH=S.h,FR={};
+for(const k in S.cf){const [c,f,b]=S.cf[k];const rows=[];for(let y=0;y<SH;y++){const r=[];for(let x=0;x<SW;x++){const i=y*SW+x;r.push(c[i]===' '?null:[c[i],S.pal[f.charCodeAt(i)-256],S.pal[b.charCodeAt(i)-256]]);}rows.push(r);}FR[k]=rows;}
+const MONO=px=>'700 '+px+'px "JetBrains Mono",ui-monospace,monospace';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---- sprite frames cached on canvases (cell 8x14), plus mirrored and white-flash versions
+const CW=8,CHH=14;let cache={};
+function sprite(k,flip,white){const key=k+(flip?'L':'R')+(white?'W':'');if(cache[key])return cache[key];
+  const c=document.createElement('canvas');c.width=SW*CW;c.height=SH*CHH;const g=c.getContext('2d');
+  g.font=MONO(12);g.textBaseline='middle';g.textAlign='center';
+  FR[k].forEach((row,y)=>row.forEach((cell,x)=>{if(!cell)return;const X=(flip?SW-1-x:x)*CW,Y=y*CHH;
+    g.fillStyle=white?'#fff6d8':cell[2];g.fillRect(X,Y,CW,CHH);g.fillStyle=white?'#ffffff':cell[1];g.fillText(cell[0],X+CW/2,Y+CHH/2+1);}));
+  return cache[key]=c;}
+// ---- fit big ASCII art to its frame
+const fits=[...document.querySelectorAll('.fit')];
+function fit(){for(const f of fits){const pre=f.firstElementChild;pre.style.transform='none';const w=pre.scrollWidth,h=pre.scrollHeight;const s=f.clientWidth/w;pre.style.transform='scale('+s+')';f.style.height=(h*s)+'px';}}
+const ro=new ResizeObserver(fit);fits.forEach(f=>ro.observe(f));
+// ---- attack effects: glyph slashes of several shapes, sparks, impact star
+// slash shapes, for a knight facing right (dir=1); angles in canvas space (y down)
+const SL={down:{a0:-1.55,span:2.2,flat:0.9,ox:-0.05,oy:-0.08},  // normal attack: overhead to low front
+  h:{a0:-0.35,span:3.3,flat:0.3,ox:0,oy:0.02},                    // c1 horizontal sweep right to left
+  up:{a0:2.35,span:-3.4,flat:0.95,ox:0.02,oy:-0.02},               // c2 rising diagonal
+  v:{a0:-2.1,span:3.5,flat:1.1,ox:0.06,oy:-0.06}};                 // c3 vertical cleave
+function Fx(){this.p=[];this.slashes=[];this.shake=0;}
+Fx.prototype.hit=function(x,y,s,dir,power){power=power||1;this.shake=Math.max(this.shake,10*s*power);
+  const G="*+x'.`";for(let i=0;i<Math.round(24*power);i++){const a=(Math.random()*1.8-0.9)+(dir<0?Math.PI:0),v=(2+Math.random()*7)*s*60*Math.sqrt(power);
+    this.p.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80*s,life:0.35+Math.random()*0.45,t:0,ch:G[i%G.length],c:i%4?'#ffe39a':'#bfe6ff',sz:(22+Math.random()*18)*s});}
+  for(let i=0;i<8;i++){const v=(1+Math.random()*3)*s*60;this.p.push({x:x-dir*20*s,y:y+60*s,vx:(Math.random()-.5)*v*2,vy:-Math.random()*v*.4,life:.5,t:0,ch:'.,~'[i%3],c:'#9aa4c0',sz:12*s,dust:1});}
+  this.p.push({star:1,x,y,s:s*power,t:0,life:0.2});};
+Fx.prototype.slash=function(type,cx,cy,R,s,dir){this.slashes.push({type,cx,cy,R,s,dir,t:0});};
+Fx.prototype.step=function(dt){for(const q of this.p){q.t+=dt;if(q.star)continue;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.dust?40:520)*dt;q.vx*=0.96;}
+  this.p=this.p.filter(q=>q.t<q.life);for(const sl of this.slashes)sl.t+=dt;this.slashes=this.slashes.filter(sl=>sl.t<0.38);this.shake*=Math.pow(0.002,dt);};
+const SCOL=['#ffffff','#fffbe6','#fff0b0','#ffd76a','#ffb84a','#9cc8ff','#5f8dff','#3a5bd8'],SCH='@#=~~-:.';
+Fx.prototype.draw=function(g){g.save();g.textAlign='center';g.textBaseline='middle';
+  for(const sl of this.slashes){const k=sl.t/0.38,d=sl.dir;
+    if(sl.type==='thrust'){ // straight piercing streak
+      const L=sl.R*1.7*Math.min(1,k*4),y=sl.cy;g.font=MONO(Math.max(7,26*sl.s));
+      for(let j=0;j<5;j++)for(let x=0;x<L;x+=11*sl.s){const f=x/L;g.globalAlpha=Math.max(0,(1-k)*(0.3+0.7*f)*(1-j*0.18));g.fillStyle=SCOL[j*1.5|0];
+        g.fillText(j?'-':'=',sl.cx+d*x,y+(j%2?1:-1)*Math.ceil(j/2)*9*sl.s);}
+      g.globalAlpha=1-k;g.fillStyle='#ffffff';g.font=MONO(60*sl.s);g.fillText(d>0?'>':'<',sl.cx+d*L,y);
+      for(let i=0;i<6;i++){g.globalAlpha=(1-k)*0.6;g.fillStyle='#9cc8ff';g.font=MONO(16*sl.s);g.fillText('-',sl.cx+d*(L*0.3+((i*53+sl.t*900)%(L*0.7))),y+(i-2.5)*22*sl.s);}
+      continue;}
+    const P=SL[sl.type],R=sl.R,cx=sl.cx+d*P.ox*R,cy=sl.cy+P.oy*R;
+    const a0=P.a0,a1=a0+P.span*Math.min(1,k*3.5),span=Math.abs(P.span),sg=Math.sign(P.span);
+    const pt=(a,rr)=>[cx+d*Math.cos(a)*rr,cy+Math.sin(a)*rr*P.flat];
+    g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+    for(let i=0;i<3;i++){g.globalAlpha=(1-k)*[0.18,0.28,0.5][i];g.strokeStyle=['#3f6dff','#ffc552','#ffffff'][i];g.lineWidth=R*[0.2,0.11,0.035][i];g.shadowColor=i?'#ffd77a':'#5f8dff';g.shadowBlur=30*sl.s;
+      g.beginPath();let first=true;for(let a=a0;sg>0?a<=a1:a>=a1;a+=sg*0.03){const [X,Y]=pt(a,R);first?g.moveTo(X,Y):g.lineTo(X,Y);first=false;}g.stroke();}
+    g.restore();
+    g.font=MONO(Math.max(7,26*sl.s));
+    for(let a=a0;sg>0?a<a1:a>a1;a+=sg*0.035){const u=Math.abs(a-a0)/span,w=Math.sin(Math.PI*u),n=Math.round(1+7*w),tail=Math.abs(a1-a)/span;
+      for(let j=0;j<n;j++){const [X,Y]=pt(a,R*(1-j*0.04));g.globalAlpha=Math.max(0,(1-k*k)*(1-tail*0.8)*(1-j/(n+2)));g.fillStyle=SCOL[j];g.fillText(SCH[j],X,Y);}}}
+  for(const q of this.p){if(q.star){const k=q.t/q.life,s=q.s;g.globalAlpha=1-k;g.fillStyle='#ffffff';g.font=MONO(110*s*(1+k));g.fillText('*',q.x,q.y);
+      
+      g.strokeStyle='#fff3c0';g.lineWidth=4*s;g.globalAlpha=1-k;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4+0.3,r1=18*s,r2=(60+200*k)*s;g.moveTo(q.x+Math.cos(a)*r1,q.y+Math.sin(a)*r1);g.lineTo(q.x+Math.cos(a)*r2,q.y+Math.sin(a)*r2);}g.stroke();continue;}
+    g.globalAlpha=Math.max(0,1-q.t/q.life);g.fillStyle=q.c;g.font=MONO(q.sz);g.fillText(q.ch,q.x,q.y);}
+  g.restore();};
+// ---- character controller shared by both views
+const WALK=['walkA','walkB','walkC','walkD'];
+// attack scripts: [frame, duration, slash type or null, hit power]
+const MOVES={atk:[['idle',0.22,null],['atk',0.62,'down',1.5],['idle',0.3,null]],
+  combo:[['idle',0.14,null],['c2',0.34,'up',1.1],['atk',0.4,'down',1.5],['c4',0.55,'thrust',2],['idle',0.32,null]]};
+function Knight(st){this.stride=st||1;this.state='idle';this.t=0;this.dist=0;this.atkT=0;this.step=-1;}
+Knight.prototype.cur=function(){const m=MOVES[this.state];let t=this.atkT;for(let i=0;i<m.length;i++){if(t<m[i][1])return [i,t,m[i]];t-=m[i][1];}return null;};
+Knight.prototype.pose=function(){ // returns [frame, bob(0..1), squash, flash, lean]
+  if(this.state==='walk'){const ph=this.dist/this.stride;const i=((Math.floor(ph)%4)+4)%4;return [WALK[i],0.5-0.5*Math.cos((ph-0.5)*Math.PI),1,false,0];}
+  if(MOVES[this.state]){const c=this.cur();if(!c)return ['idle',0,1,false,0];const [i,t,m]=c;
+    if(!m[2])return ['idle',0,1,false,i===0?-t/m[1]:0];return [m[0],0,1,t<0.05,m[2]==='thrust'?Math.min(1,t/0.08)*0.8:0];}
+  return ['idle',0,1-0.012*(1+Math.sin(this.t*2.6)),false,0];};
+// advance; fires strikes; returns true when the move finished
+function update(kn,fx,dt,x,yFeet,s,dir){kn.t+=dt;fx.step(dt);if(!MOVES[kn.state])return false;kn.atkT+=dt;const c=kn.cur();
+  if(!c){kn.atkT=0;kn.step=-1;return true;}
+  const [i,t,m]=c;if(i!==kn.step){kn.step=i;if(m[2]){const w=SW*CW*s,h=SH*CHH*s,bx=x+w/2,R=h*0.46,cy=yFeet-h*0.36;
+    const thr=m[2]==='thrust';fx.slash(m[2],thr?bx+dir*w*0.08:bx,cy+(thr?-h*0.02:0),R,s,dir);
+    const hx=bx+dir*(thr?w*0.42:w*0.2),hy=thr?cy:yFeet-h*(m[2]==='up'?0.5:m[2]==='h'?0.36:0.3);setTimeout(()=>fx.hit(hx,hy,s,dir,m[3]),thr?70:40);}}
+  return false;}
+function drawKnight(g,kn,x,yFeet,s,flip,refl){const [f,bob,sq,flash,lean]=kn.pose();const w=SW*CW*s,h=SH*CHH*s*sq;const y=yFeet-h-bob*4*s;
+  const dx=lean*14*s*(flip?-1:1);
+  g.fillStyle='rgba(0,0,0,.5)';g.beginPath();g.ellipse(x+dx+w/2,yFeet-2*s,w*0.17*(1-bob*0.08),7*s,0,0,7);g.fill();
+  if(refl){g.save();g.globalAlpha=0.22;g.translate(0,yFeet*2);g.scale(1,-1);g.drawImage(sprite(f,flip),x+dx,y,w,h);g.restore();}
+  g.drawImage(sprite(f,flip),x+dx,y,w,h);if(flash){g.globalAlpha=0.2;g.drawImage(sprite(f,flip,true),x+dx,y,w,h);g.globalAlpha=1;}return {x,y,w,h};}
+// ---- solo showcase
+const big=document.getElementById('big'),bg=big.getContext('2d');big.width=Math.round(SW*CW*0.9);big.height=SH*CHH+40;
+const k1=new Knight(1),fx1=new Fx();let mode='idle';
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;k1.atkT=0;k1.step=-1;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+// ---- world (background converted from a painted corridor)
+const wc=document.getElementById('world'),wg=wc.getContext('2d');
+const gc=4,gr=7.3,GW=BG.cols*gc,GH=Math.round(BG.rows*gr);wc.width=GW;wc.height=GH;
+const bgc=document.createElement('canvas');bgc.width=GW;bgc.height=GH;const bx=bgc.getContext('2d');
+const hot=[];
+function drawBg(){bx.fillStyle='#04060c';bx.fillRect(0,0,GW,GH);bx.font=MONO(7);bx.textBaseline='top';hot.length=0;
+  for(let y=0;y<BG.rows;y++)for(let x=0;x<BG.cols;x++){const i=y*BG.cols+x;const c=BG.pal[BG.idx.charCodeAt(i)-48];
+    if(BG.hot[i]==='1')hot.push([x,y,BG.chars[i],c]);bx.fillStyle=c;bx.fillText(BG.chars[i],x*gc,y*gr);}}
+drawBg();
+const k2=new Knight(15),fx2=new Fx();k2.state='walk';let nAtk=0,px=60,dir=1,walkLeft=300+Math.random()*300;
+const SS=0.3,floorY=GH*0.885;
+// motes of moonlight
+const motes=Array.from({length:40},()=>({x:Math.random()*GW,y:Math.random()*GH*0.7,v:4+Math.random()*8,ph:Math.random()*6}));
+let last=performance.now();
+function loop(now){const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
+  // solo
+  k1.state=mode;if(mode==='walk')k1.dist+=dt*7.5;
+  const sx=-SW*CW*0.12,sy=big.height-26;
+  update(k1,fx1,dt,sx,sy,1,1);
+  bg.clearRect(0,0,big.width,big.height);bg.save();if(fx1.shake>0.3)bg.translate((Math.random()-.5)*fx1.shake,(Math.random()-.5)*fx1.shake);
+  drawKnight(bg,k1,sx,sy,1,false,false);fx1.draw(bg);bg.restore();
+  // world
+  if(k2.state==='walk'){const v=96;px+=dir*v*dt;k2.dist+=v*dt;walkLeft-=v*dt;const w=SW*CW*SS;
+    const mv=()=>(nAtk++%2?'combo':'atk');
+    if(px>GW-w*0.7){px=GW-w*0.7;k2.state=mv();}else if(px<-w*0.3){px=-w*0.3;k2.state=mv();}else if(walkLeft<0)k2.state=mv();}
+  const w2=SW*CW*SS,h2=SH*CHH*SS;
+  if(update(k2,fx2,dt,px,floorY,SS,dir)){k2.state='walk';walkLeft=260+Math.random()*400;if(px>=GW-w2*0.7-1||px<=-w2*0.3+1||Math.random()<.4)dir=-dir;}
+  wg.save();if(fx2.shake>0.3)wg.translate((Math.random()-.5)*fx2.shake,(Math.random()-.5)*fx2.shake);
+  wg.drawImage(bgc,0,0);
+  // torch flicker and moon motes
+  wg.font=MONO(7);wg.textBaseline='top';const fl=0.5+0.5*Math.sin(now/90)*Math.sin(now/53);
+  for(const [x,y,ch] of hot){wg.globalAlpha=0.35+0.55*fl*(0.6+0.4*Math.sin(x*1.7+now/70));wg.fillStyle='#fff0b0';wg.fillText(ch,x*gc,y*gr);}
+  wg.globalAlpha=1;wg.font=MONO(8);
+  for(const m of motes){m.y+=m.v*dt*0.4;m.x+=Math.sin(now/1000+m.ph)*0.2;if(m.y>GH*0.72){m.y=0;m.x=Math.random()*GW;}wg.globalAlpha=0.25+0.25*Math.sin(now/400+m.ph);wg.fillStyle='#bcd4ff';wg.fillText('.',m.x,m.y);}
+  wg.globalAlpha=1;drawKnight(wg,k2,px,floorY,SS,dir<0,false);fx2.draw(wg);wg.restore();
+  if(!RM)requestAnimationFrame(loop);}
+document.fonts&&document.fonts.ready.then(()=>{cache={};drawBg();fit();});
+requestAnimationFrame(loop);
+}
+</script>
+</body></html>
